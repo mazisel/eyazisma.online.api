@@ -50,6 +50,7 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\tests\IletisimBilgisiTests.cs" Link="IletisimBilgisiTests.cs" />
     <Compile Include="PaketOkuTests.cs" />
     <Compile Include="TestComponents.cs" />
     <Compile Include="PaketGuncelleTests.cs" />
