@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="..\tests\IletisimBilgisiTests.cs" Link="IletisimBilgisiTests.cs" />
     <ProjectReference Include="..\eyazisma.online.api.net5\eyazisma.online.api.net5.csproj" />
   </ItemGroup>
 

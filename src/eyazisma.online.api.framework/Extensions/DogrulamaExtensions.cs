@@ -1385,13 +1385,14 @@ namespace eyazisma.online.api.Extensions
             }
             else
             {
+                // Değişiklik: Dolu ve geçerli iletişim alanları için boş alan uyarısı üretme.
                 if (!string.IsNullOrWhiteSpace(iletisimBilgisi.Telefon) && !iletisimBilgisi.Telefon.DogrulaTelefon())
                     dogrulamaHatalari.Add(new DogrulamaHatasi
                     {
                         Hata = nameof(iletisimBilgisi.Telefon) + " alanı formatı uygun değildir.",
                         HataTuru = DogrulamaHataTuru.Onemli
                     });
-                else
+                else if (string.IsNullOrWhiteSpace(iletisimBilgisi.Telefon))
                     dogrulamaHatalari.Add(new DogrulamaHatasi
                     {
                         Hata = nameof(iletisimBilgisi.Telefon) + " alanı boş olmamalıdır.",
@@ -1412,7 +1413,7 @@ namespace eyazisma.online.api.Extensions
                         Hata = nameof(iletisimBilgisi.Faks) + " alanı formatı uygun değildir.",
                         HataTuru = DogrulamaHataTuru.Uyari
                     });
-                else
+                else if (string.IsNullOrWhiteSpace(iletisimBilgisi.Faks))
                     dogrulamaHatalari.Add(new DogrulamaHatasi
                     {
                         Hata = nameof(iletisimBilgisi.Faks) + " alanı boş olmamalıdır.",
@@ -1426,7 +1427,7 @@ namespace eyazisma.online.api.Extensions
                         Hata = nameof(iletisimBilgisi.EPosta) + " alanı formatı uygun değildir.",
                         HataTuru = DogrulamaHataTuru.Onemli
                     });
-                else
+                else if (string.IsNullOrWhiteSpace(iletisimBilgisi.EPosta))
                     dogrulamaHatalari.Add(new DogrulamaHatasi
                     {
                         Hata = nameof(iletisimBilgisi.EPosta) + " alanı boş olmamalıdır.",
@@ -1440,7 +1441,7 @@ namespace eyazisma.online.api.Extensions
                         Hata = nameof(iletisimBilgisi.WebAdresi) + " alanı formatı uygun değildir.",
                         HataTuru = DogrulamaHataTuru.Onemli
                     });
-                else
+                else if (string.IsNullOrWhiteSpace(iletisimBilgisi.WebAdresi))
                     dogrulamaHatalari.Add(new DogrulamaHatasi
                     {
                         Hata = nameof(iletisimBilgisi.WebAdresi) + " alanı boş olmamalıdır.",
@@ -1456,7 +1457,7 @@ namespace eyazisma.online.api.Extensions
                             Hata = nameof(iletisimBilgisi.KepAdresi) + " alanı formatı uygun değildir.",
                             HataTuru = DogrulamaHataTuru.Onemli
                         });
-                    else
+                    else if (string.IsNullOrWhiteSpace(iletisimBilgisi.KepAdresi))
                         dogrulamaHatalari.Add(new DogrulamaHatasi
                         {
                             Hata = nameof(iletisimBilgisi.KepAdresi) + " alanı boş olmamalıdır.",
